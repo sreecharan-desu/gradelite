@@ -1,30 +1,47 @@
 # gradelite
 
-gpa calculator for rgukt students.
+GPA calculator for RGUKT students. Pick your branch and semester, enter grades, get the credit-weighted GPA.
 
-## features
+**Live:** https://gradelite.sreecharandesu.in
 
-- pick your branch and semester, enter grades, get the gpa
-- input validation before calculating
-- syllabus pdfs bundled under `public/syllabus`
-- results saved through a small express + mongodb api (`api/submit.js`)
+## Grade points
 
-## stack
+Same scale as the RGUKT transcript UI in this app:
 
-html, css and vanilla js · express · mongodb (mongoose) · vercel
+| Grade | Points |
+| --- | --- |
+| Ex | 10 |
+| A | 9 |
+| B | 8 |
+| C | 7 |
+| D | 6 |
+| E | 5 |
 
-## run locally
+Anything else is treated as F (0) in the breakdown. GPA = Σ(points × credits) / Σ(credits).
+
+## How to run
 
 ```bash
 npm install
-cp .env.example .env
-npm start            # http://localhost:3000
+cp .env.example .env   # set MONGODB_URI if you want result saving
+npm start              # http://localhost:3000
+npm test
 ```
 
-## env
+Syllabus PDFs are under `public/syllabus`. Results can be saved through a small Express + MongoDB API (`api/submit.js`).
 
-copy `.env.example` to `.env` and set `MONGODB_URI`.
+## Stack
 
+HTML / CSS / vanilla JS · Express · MongoDB (mongoose) · Vercel
 
-## Consistency & Discipline
-This project is maintained regularly to ensure documentation clarity and code quality. Small, daily improvements are prioritized over large, infrequent updates.
+## Tests
+
+```bash
+npm test
+```
+
+Unit tests for grade-point mapping and GPA math (`src/gpa.test.js`).
+
+## License
+
+CC0 1.0 (see `LICENSE`)
