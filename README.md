@@ -44,4 +44,4 @@ Unit tests for grade-point mapping and GPA math (`src/gpa.test.js`).
 
 ## License
 
-GNU GPL v3 (see `LICENSE`)
+CC0 1.0 (see `LICENSE`)
