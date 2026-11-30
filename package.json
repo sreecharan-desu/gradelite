@@ -5,7 +5,7 @@
   "main": "script.js",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test test/**/*.js"
+    "test": "node --test src/gpa.test.js"
   },
   "repository": {
     "type": "git",

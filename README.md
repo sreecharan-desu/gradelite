@@ -1,56 +1,47 @@
-# GradeLite
+# gradelite
 
-GPA calculator for **RGUKT** students. Pick your branch and semester, enter letter grades, get a weighted GPA.
+GPA calculator for RGUKT students. Pick your branch and semester, enter grades, get the credit-weighted GPA.
 
-**Live:** [gradelite.sreecharandesu.in](https://gradelite.sreecharandesu.in)
+**Live:** https://gradelite.sreecharandesu.in
 
-## Grade → points
+## Grade points
 
-Same mapping as the grade dropdowns in the app (`public/index.html`) and the breakdown in `public/js/script.js`:
+Same scale as the RGUKT transcript UI in this app:
 
 | Grade | Points |
-| ----- | ------ |
-| Ex    | 10     |
-| A     | 9      |
-| B     | 8      |
-| C     | 7      |
-| D     | 6      |
-| E     | 5      |
-| F     | any other point value (display only; not in the dropdown) |
+| --- | --- |
+| Ex | 10 |
+| A | 9 |
+| B | 8 |
+| C | 7 |
+| D | 6 |
+| E | 5 |
 
-GPA is credit-weighted:
+Anything else is treated as F (0) in the breakdown. GPA = Σ(points × credits) / Σ(credits).
 
-```
-GPA = Σ (grade points × credits) / Σ credits
-```
-
-## Features
-
-- Branch + year + semester → subject list with credits
-- Input validation before calculate
-- Syllabus PDFs under `public/syllabus`
-- Optional result save via Express + MongoDB (`api/submit.js`)
-
-## Stack
-
-HTML, CSS, vanilla JS · Express · MongoDB (Mongoose) · Vercel
-
-## Run locally
+## How to run
 
 ```bash
 npm install
-cp .env.example .env   # set MONGODB_URI
+cp .env.example .env   # set MONGODB_URI if you want result saving
 npm start              # http://localhost:3000
+npm test
 ```
 
-## Tests
+Syllabus PDFs are under `public/syllabus`. Results can be saved through a small Express + MongoDB API (`api/submit.js`).
 
-Uses Node’s built-in test runner (`node:test`). No extra test deps.
+## Stack
+
+HTML / CSS / vanilla JS · Express · MongoDB (mongoose) · Vercel
+
+## Tests
 
 ```bash
 npm test
 ```
 
+Unit tests for grade-point mapping and GPA math (`src/gpa.test.js`).
+
 ## License
 
-[CC0 1.0 Universal](LICENSE) — public domain dedication.
+GNU GPL v3 (see `LICENSE`)
