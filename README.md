@@ -1,30 +1,56 @@
-# gradelite
+# GradeLite
 
-gpa calculator for rgukt students.
+GPA calculator for **RGUKT** students. Pick your branch and semester, enter letter grades, get a weighted GPA.
 
-## features
+**Live:** [gradelite.sreecharandesu.in](https://gradelite.sreecharandesu.in)
 
-- pick your branch and semester, enter grades, get the gpa
-- input validation before calculating
-- syllabus pdfs bundled under `public/syllabus`
-- results saved through a small express + mongodb api (`api/submit.js`)
+## Grade → points
 
-## stack
+Same mapping as the grade dropdowns in the app (`public/index.html`) and the breakdown in `public/js/script.js`:
 
-html, css and vanilla js · express · mongodb (mongoose) · vercel
+| Grade | Points |
+| ----- | ------ |
+| Ex    | 10     |
+| A     | 9      |
+| B     | 8      |
+| C     | 7      |
+| D     | 6      |
+| E     | 5      |
+| F     | any other point value (display only; not in the dropdown) |
 
-## run locally
+GPA is credit-weighted:
+
+```
+GPA = Σ (grade points × credits) / Σ credits
+```
+
+## Features
+
+- Branch + year + semester → subject list with credits
+- Input validation before calculate
+- Syllabus PDFs under `public/syllabus`
+- Optional result save via Express + MongoDB (`api/submit.js`)
+
+## Stack
+
+HTML, CSS, vanilla JS · Express · MongoDB (Mongoose) · Vercel
+
+## Run locally
 
 ```bash
 npm install
-cp .env.example .env
-npm start            # http://localhost:3000
+cp .env.example .env   # set MONGODB_URI
+npm start              # http://localhost:3000
 ```
 
-## env
+## Tests
 
-copy `.env.example` to `.env` and set `MONGODB_URI`.
+Uses Node’s built-in test runner (`node:test`). No extra test deps.
 
+```bash
+npm test
+```
 
-## Consistency & Discipline
-This project is maintained regularly to ensure documentation clarity and code quality. Small, daily improvements are prioritized over large, infrequent updates.
+## License
+
+[CC0 1.0 Universal](LICENSE) — public domain dedication.
