@@ -305,7 +305,7 @@ function calc_gpa() {
     
     if (Gpa >= 9) generateEffect();
     document.getElementById("result").innerHTML =
-    document.getElementById("mobile-result").innerHTML = `<span class="result-label">Your SGPA</span><span class="result-value">${Gpa.toFixed(2)}</span>`;
+    document.getElementById("mobile-result").innerHTML = `<span class="result-label">SGPA</span><span class="result-value">${Gpa.toFixed(2)}</span>`;
 
     // Generate Breakdown Table
     let tableHTML = `
@@ -314,8 +314,8 @@ function calc_gpa() {
                 <tr>
                     <th>Subject</th>
                     <th>Grade</th>
-                    <th>Credits (C)</th>
-                    <th>Points (G x C)</th>
+                    <th>Credits</th>
+                    <th>Points</th>
                 </tr>
             </thead>
             <tbody>
@@ -393,3 +393,36 @@ function calc_gpa() {
 
 
 
+
+
+// Visitor counter (self-hosted, /api/visits)
+(async function trackVisit() {
+    const el = document.getElementById("visits");
+    if (!el) return;
+    let newVisitor = false, counted = false;
+    try {
+        newVisitor = !localStorage.getItem("gl_visitor");
+        counted = !!sessionStorage.getItem("gl_counted");
+    } catch (e) {}
+    try {
+        const res = counted
+            ? await fetch("/api/visits")
+            : await fetch("/api/visits", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ newVisitor })
+            });
+        if (!res.ok) return;
+        const { visitors } = await res.json();
+        try {
+            localStorage.setItem("gl_visitor", "1");
+            sessionStorage.setItem("gl_counted", "1");
+        } catch (e) {}
+        if (typeof visitors === "number" && visitors > 0) {
+            el.innerHTML = `${visitors.toLocaleString("en-IN")} visitors`;
+            el.hidden = false;
+        }
+    } catch (e) {
+        console.error("Visit counter failed", e);
+    }
+})();
