@@ -72,16 +72,6 @@ a { color: inherit; }
 
 .brand-logo { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
 
-.header-link {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--secondary-ink);
-    text-decoration: none;
-    transition: color 0.15s;
-}
-
-.header-link:hover { color: var(--foreground); }
-
 /* Intro */
 
 main { flex: 1; padding-bottom: 56px; }
@@ -328,6 +318,21 @@ select:focus {
 }
 
 .footer-inner a:hover { text-decoration-color: var(--clay); }
+
+.heart {
+    display: inline-block;
+    color: var(--red);
+    animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.25); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.15); }
+}
+
+@media (prefers-reduced-motion: reduce) { .heart { animation: none; } }
 
 .socials { display: flex; gap: 4px; align-items: center; }
 
