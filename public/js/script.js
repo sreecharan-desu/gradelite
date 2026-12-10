@@ -166,7 +166,7 @@ const subjectsData = {
   'E4': {
     'Sem - 1': {
       'CSE': {
-        names: ["Intellectual Property Rights", "Introduction To Internet Of Things", "Scientific Computing Using Python", "Project-II", "Summer Internship", "", "", "", ""],
+        names: ["Intellectual Property Rights", "Introduction To Internet Of Things", "The Joy Of Computing Using Python", "Project-1", "Summer Internship", "", "", "", ""],
         credits: [3, 3, 3, 6, 3, 0, 0, 0, 0, 0],
         hide: [6, 7, 8, 9]
       },
