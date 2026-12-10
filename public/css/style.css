@@ -174,7 +174,7 @@ select:focus {
     box-shadow: 0 0 0 3px rgba(115, 115, 115, 0.15);
 }
 
-.btn-link { grid-column: 1 / -1; display: block; text-decoration: none; }
+.btn-full { grid-column: 1 / -1; }
 
 .btn {
     width: 100%;

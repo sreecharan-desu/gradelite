@@ -277,11 +277,13 @@ function validate() {
         // Apply hide/show overrides
         if (data.hide) data.hide.forEach(i => document.getElementById(i).style.display = "none");
         if (data.show) data.show.forEach(i => document.getElementById(i).style.display = "");
+
+        document.getElementById("subjects").scrollIntoView({ behavior: "smooth", block: "start" });
     } else {
         alert("Please Enter a Valid Input");
         document.getElementById("h2").style.display = document.getElementById("subjects").style.display = "none";
         document.getElementById("h2").style.opacity = document.getElementById("subjects").style.opacity = 0;
-        location.href = "index.html";
+        location.href = "/";
     }
 }
 
