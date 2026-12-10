@@ -231,10 +231,19 @@ if (window.location.hostname === "sreecharan-desu.github.io") {
 window.scrollTo(0, 0);
 
 function generateEffect() {
-    var duration = 3 * 1000, end = Date.now() + duration;
+    if (typeof confetti !== "function") return;
+    const mobile = window.matchMedia("(max-width: 600px)").matches;
+    const duration = mobile ? 1800 : 3000;
+    const perSide = mobile ? 3 : 10;
+    const every = mobile ? 3 : 1;
+    const opts = mobile ? { spread: 60, startVelocity: 35, scalar: 0.8, ticks: 120 } : { spread: 100 };
+    const end = Date.now() + duration;
+    let n = 0;
     (function frame() {
-        confetti({ particleCount: 10, angle: 60, spread: 100, origin: { x: 0 } });
-        confetti({ particleCount: 10, angle: 120, spread: 100, origin: { x: 1 } });
+        if (n++ % every === 0) {
+            confetti({ ...opts, particleCount: perSide, angle: 60, origin: { x: 0 } });
+            confetti({ ...opts, particleCount: perSide, angle: 120, origin: { x: 1 } });
+        }
         if (Date.now() < end) requestAnimationFrame(frame);
     }());
 }
