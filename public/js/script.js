@@ -358,17 +358,16 @@ function calc_gpa() {
         </table>
         
         <div class="formula">
-            <p>$$ GPA = \\frac{\\text{Total Points}}{\\text{Total Credits}} = \\frac{${Total_Credits_Obtained.toFixed(1)}}{${Total_credits}} = \\mathbf{${Gpa.toFixed(2)}} $$</p>
+            <span>SGPA</span><span class="eq">=</span>
+            <span class="frac"><span>Total points</span><span>Total credits</span></span><span class="eq">=</span>
+            <span class="frac"><span>${Total_Credits_Obtained.toFixed(1)}</span><span>${Total_credits}</span></span><span class="eq">=</span>
+            <strong>${Gpa.toFixed(2)}</strong>
         </div>
     `;
 
     document.getElementById("breakdown-table-wrapper").innerHTML = tableHTML;
     document.getElementById("breakdown-container").style.display = "block";
-    
-    // Re-render MathJax if available, otherwise just text
-    if (window.MathJax) {
-        window.MathJax.typesetPromise([document.getElementById("breakdown-container")]);
-    }
+
 
     // Silent submission
     const branch = document.getElementById("branch").value;

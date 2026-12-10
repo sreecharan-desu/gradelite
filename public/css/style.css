@@ -266,16 +266,38 @@ select:focus {
 .breakdown-table .total-row td { font-weight: 700; border-bottom: none; }
 
 .formula {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 10px;
     margin-top: 16px;
-    padding: 12px;
-    text-align: center;
+    padding: 14px 12px;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    overflow-x: auto;
 }
 
-.formula p { margin: 0; }
+.formula .eq { color: var(--secondary-ink); }
+
+.formula .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.formula .frac span:first-child {
+    padding: 0 4px 2px;
+    border-bottom: 1px solid var(--foreground);
+}
+
+.formula .frac span:last-child { padding-top: 2px; }
+
+.formula strong { font-weight: 700; }
 
 /* Footer */
 
@@ -317,14 +339,13 @@ select:focus {
     height: 32px;
     border-radius: var(--radius);
     text-decoration: none;
-    transition: background 0.15s;
 }
 
 .socials a:hover { background: rgba(20, 20, 19, 0.04); }
 
-.socials img { width: 18px; height: 18px; object-fit: contain; opacity: 0.7; }
+.socials a { color: var(--secondary-ink); transition: background 0.15s, color 0.15s; }
 
-.socials a:hover img { opacity: 1; }
+.socials a:hover { color: var(--foreground); }
 
 .visits {
     margin: 14px auto 0;
@@ -351,6 +372,7 @@ select:focus {
     .result-value { font-size: 44px; }
     .breakdown-table { font-size: 13px; }
     .breakdown-table th, .breakdown-table td { padding: 9px 5px; }
+    .formula { font-size: 14px; gap: 6px 8px; }
     .footer-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
     .visits { text-align: left; }
 }
