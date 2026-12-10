@@ -166,8 +166,8 @@ const subjectsData = {
   'E4': {
     'Sem - 1': {
       'CSE': {
-        names: ["Elective-V", "Open Elective-III", "Open Elective-IV", "Project-II", "Community Service", "", "", "", ""],
-        credits: [3, 3, 3, 6, 2, 0, 0, 0, 0, 0],
+        names: ["Intellectual Property Rights", "Introduction To Internet Of Things", "Scientific Computing Using Python", "Project-II", "Summer Internship", "", "", "", ""],
+        credits: [3, 3, 3, 6, 3, 0, 0, 0, 0, 0],
         hide: [6, 7, 8, 9]
       },
       'ECE': {
