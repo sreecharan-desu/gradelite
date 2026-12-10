@@ -186,9 +186,9 @@ const subjectsData = {
         hide: [6, 7, 8, 9]
       },
       'MECH': {
-        names: ["Program Elective Course-3", "Open Elective Course-1", "Open Elective Course-2", "Project", "", "", "", "", ""],
-        credits: [3, 3, 3, 4.5, 0, 0, 0, 0, 0, 0],
-        hide: [5, 6, 7, 8, 9]
+        names: ["Industrial Safety Engineering", "Metal Additive Manufacturing", "Rapid Manufacturing", "Project", "Summer Internship Project", "", "", "", ""],
+        credits: [3, 3, 3, 4, 6, 0, 0, 0, 0, 0],
+        hide: []
       }
     },
     'Sem - 2': {
