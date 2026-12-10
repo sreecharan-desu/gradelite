@@ -176,9 +176,9 @@ const subjectsData = {
         hide: [7, 8, 9]
       },
       'EEE': {
-        names: ["Elective-3", "Elective-4", "Open Elective-3", "Summer Internship Project", "Project-I", "", "", "", ""],
-        credits: [3, 3, 3, 3, 4, 0, 0, 0, 0, 0],
-        hide: [6, 7, 8, 9]
+        names: ["Environmental Science", "Intellectual Property Rights", "Electronic Systems Design: Hands-on Circuits and PCB Design with CAD software", "Power Electronics with Wide Band Gap Devices", "Project-1", "Summer Internship Project", "", "", "", ""],
+        credits: [0, 3, 3, 3, 4, 3, 0, 0, 0, 0],
+        hide: [7, 8, 9]
       },
       'CIVIL': {
         names: ["Professional Elective Course-2/MOOC-1", "Professional Elective Course-3", "Professional Elective Course-4", "Open Elective Course-1", "Project-1", "Seminar", "", "", "", ""],
