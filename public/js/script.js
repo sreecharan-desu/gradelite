@@ -256,7 +256,7 @@ function validate() {
           year   = document.getElementById("year").value,
           sem    = document.getElementById("sem").value;
 
-    document.getElementById("h2").innerHTML = ` #${branch} / ${year} / ${sem}`;
+    document.getElementById("h2").innerHTML = `${branch} · ${year} · ${sem.replace(" - ", " ")}`;
 
     const data = subjectsData?.[year]?.[sem]?.[branch];
 
@@ -264,7 +264,7 @@ function validate() {
         // Fill subjects dynamically
         subjects.forEach((sub, i) => {
             if (data.names[i]) {
-                sub.innerHTML = `# ${data.names[i]}`;
+                sub.innerHTML = data.names[i];
                 document.getElementById(i + 1).style.display = ""; // show this row
             } else {
                 sub.innerHTML = "";
@@ -305,7 +305,7 @@ function calc_gpa() {
     
     if (Gpa >= 9) generateEffect();
     document.getElementById("result").innerHTML =
-    document.getElementById("mobile-result").innerHTML = `Your Gpa : ${Gpa.toFixed(2)}`;
+    document.getElementById("mobile-result").innerHTML = `<span class="result-label">Your SGPA</span><span class="result-value">${Gpa.toFixed(2)}</span>`;
 
     // Generate Breakdown Table
     let tableHTML = `
@@ -340,7 +340,7 @@ function calc_gpa() {
 
         tableHTML += `
             <tr>
-                <td style="text-align: left;">${subName}</td>
+                <td class="name">${subName}</td>
                 <td>${gradeLetter} (${gradeVal})</td>
                 <td>${credit}</td>
                 <td>${points.toFixed(1)}</td>
@@ -349,7 +349,7 @@ function calc_gpa() {
     }
 
     tableHTML += `
-            <tr style="font-weight: bold; background-color: rgba(208, 26, 48, 0.1);">
+            <tr class="total-row">
                 <td colspan="2" style="text-align: right;">Total</td>
                 <td>${Total_credits}</td>
                 <td>${Total_Credits_Obtained.toFixed(1)}</td>
@@ -357,7 +357,7 @@ function calc_gpa() {
             </tbody>
         </table>
         
-        <div style="margin-top: 20px; text-align: center; font-size: 1.2em;">
+        <div class="formula">
             <p>$$ GPA = \\frac{\\text{Total Points}}{\\text{Total Credits}} = \\frac{${Total_Credits_Obtained.toFixed(1)}}{${Total_credits}} = \\mathbf{${Gpa.toFixed(2)}} $$</p>
         </div>
     `;
