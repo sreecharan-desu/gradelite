@@ -61,16 +61,39 @@ a { color: inherit; }
 }
 
 .brand {
-    display: inline-flex;
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: 9px;
     align-items: center;
-    gap: 9px;
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
+}
+
+.brand-home {
+    display: contents;
     text-decoration: none;
 }
 
-.brand-logo { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
+.brand-home .brand-logo { grid-row: 1 / span 2; }
+
+.brand-name {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+}
+
+.brand-sponsor {
+    grid-column: 2;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--secondary-ink);
+    text-decoration: none;
+    transition: color 0.15s;
+}
+
+.brand-sponsor:hover { color: var(--red); }
+
+.brand-logo { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
 
 /* Intro */
 
